@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Quick Quiz</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            margin: 0;
+            padding: 20px;
+        }
+        .quiz-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        h1 {
+            color: #0f172a;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+        .timer-box {
+            text-align: center;
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 25px;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .question-card {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 5px solid #0f172a;
+        }
+        .question-card h3 {
+            margin-top: 0;
+            color: #1e293b;
+            font-size: 1.05rem;
+        }
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            margin-top: 10px;
+            box-sizing: border-box;
+        }
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background-color: #e94560;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #d1344e;
+        }
+        #result-box {
+            margin-top: 20px;
+            padding: 20px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            display: none;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #0f172a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        /* සජීවීකරණ (Animation) සඳහා */
+        @keyframes popUp {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .celebrate {
+            animation: popUp 0.5s ease-in-out forwards;
+            background: linear-gradient(135deg, #dcfce7, #bbf7d0) !important;
+            color: #166534 !important;
+            border: 2px solid #22c55e;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <h1>🧠 ගිණුම්කරණ විශේෂ දැනුම් මිනුම</h1>
+        <p style="text-align: center; color: #64748b;">ප්‍රශ්න 30 ටම පිළිතුරු සපයා ඔබේ ලකුණු ලබාගන්න. (සම්පූර්ණ කාලය: මිනිත්තු 30)</p>
+
+        <div class="timer-box" id="timer">ඉතිරි කාලය: 15:00</div>
+
+        <form id="quizForm">
+            <div class="question-card">
+                <h3>1. ගිණුම්කරණය යනු කුමක්දැයි හඳුන්වන්න?</h3>
+                <textarea id="ans1" rows="2" placeholder="පිළිතුර ලියන්න..."></textarea>
+            </div>
+            <div class="question-card">
+                <h3>2. ව්‍යාපාරවලට ඇල්මක් දක්වන පාර්ශ්ව 5ක් නම් කරන්න?</h3>
+                <textarea id="ans2" rows="2" placeholder="පිළිතුරු ලියන්න..."></textarea>
+            </div>
+            <div class="question-card">
+                <h3>3. ගිණුම්කරණ පරිසර සාධක 3ක් ලියන්න?</h3>
+                <textarea id="ans3" rows="2" placeholder="පිළිතුරු ලියන්න..."></textarea>
+            </div>
+            <div class="question-card">
+                <h3>4. මූල්‍ය ගිණුම්කරණය හා කළමනාකරණ ගිණුම්කරණය වෙන වෙනම හඳුන්වන්න?</h3>
+                <textarea id="ans4" rows="2" placeholder="පිළිතුරු ලියන්න..."></textarea>
+            </div>
+
+            <div class="question-card">
+                <h3>5.  ව්‍යාපාරයක මුළු වත්කම් රු. 450,000කි. වගකීම් රු. 120,000කි. හිමිකම ගණනය කරන්න.</h3>
+                <input type="text" id="ans5" placeholder="පිළිතුර ලියන්න (උදා: 220000)">
+            </div>
+            <div class="question-card">
+                <h3>6.  ව්‍යාපාරයක මුළු වත්කම් රු. 400,000ක් වන අතර වගකීම් රු. 150,000කි. හිමිකම ගණනය කරන්න.</h3>
+                <input type="text" id="ans6" placeholder="පිළිතුර ලියන්න...">
+            </div>
+            <div class="question-card">
+                <h3>7.  ව්‍යාපරයක මුලු වත්කම් රු. 250000 හිමිකම රු . 210000 වගකිම් ප්‍රමානය ගනනය කරන්න</h3>
+                <input type="text" id="ans7" placeholder="පිළිතුර ලියන්න...">
+            </div>
+            <div class="question-card">
+                <h3>8.  ව්‍යාපරයක ජංගම නොවන වත්කම් රු 400000 ප්‍රාග්ධනය රු 350000 වන අතර වගකිම් රු 150000 ජංගම වත්කම් ප්‍රමානය ගණනය කරන්න</h3>
+                <input type="text" id="ans8" placeholder="පිළිතුර ලියන්න...">
+            </div>
+            <div class="question-card">
+                <h3>9. ව්‍යාපරයක ජංගම වත්කම් රු 120000 වන අතර ජංගම නොවන වත්කම් රු.480000 කි .හිමිකම රු . 400000 වන අතර ජංගම නොවන වගකිම් රු.130000 කි .ජංගම වගකිම් ප්‍රමානය ගණනය කරන්න ..</h3>
+                <input type="text" id="ans9" placeholder="පිළිතුර ලියන්න...">
+            </div>
+
+            <div class="question-card">
+                <h3>10. ලී බඩු ගිණුම අයත් වන්නේ කුමන ගිණුම් වර්ගයටද?</h3>
+                <input type="text" id="ans10" placeholder="වත්කම් / වගකීම් / හිමිකම් / ආදායම් / වියදම්">
+            </div>
+            <div class="question-card">
+                <h3>11. මෝටර් රථ ගිණුම අයත් වන්නේ කුමන ගිණුම් වර්ගයටද?</h3>
+                <input type="text" id="ans11" placeholder="පිළිතුර ලියන්න...">
+            </div>
+            <div class="question-card">
+                <h3>12 . ප්‍රාග්ධන ගිනුම් අයත් වන්නේ කුමන ගිණුම් වර්ගයටද? </h3>
+                <input type="text" id="ans12" placeholder="පිළිතුර ලියන්න...">
+            </div>
+            <div class="question-card">
+                <h3>13.  ණයගැති ගිණුම් අයත් වන්නේ කුමන ගිණුම් වර්ගයටද?</h3>
+                <input type="text" id="ans13" placeholder="පිළිතුර ලියන්න...">
+            </div>
+            <div class="question-card">
+                <h3>14. .ණයහිමි ගිණුම් අයත් වන්නේ කුමන ගිණුම් වර්ගයටද?</h3>
+                <input type="text" id="ans14" placeholder="පිළිතුර ලියන්න...">
+            </div>
+            <div class="question-card">
+                <h3>15.ලැබු පොලි ගිණුම් අයත් වන්නේ කුමන ගිණුම් වර්ගයටද?</h3>
+                <input type="text" id="ans15" placeholder="පිළිතුර ලියන්න...">
+            </div>
+            <div class="question-card">
+                <h3>16. ලැබිය යුතු පොලී ගිණුම අයත් වන්නේ කුමන ගිණුම් වර්ගයටද?</h3>
+                <input type="text" id="ans16" placeholder="පිළිතුර ලියන්න...">
+            </div>
+            <div class="question-card">
+                <h3>17. විදුලි බිල්පත් ගිණුම අයත් වන්නේ කුමන ගිණුම් වර්ගයටද?</h3>
+                <input type="text" id="ans17" placeholder="පිළිතුර ලියන්න...">
+            </div>
+            <div class="question-card">
+                <h3>18. උපචිත ( ගෙවිය යුතු ) විදුලි වියදම්. අයත් වන්නේ කුමන ගිණුම් වර්ගයටද?</h3>
+                <input type="text" id="ans18" placeholder="පිළිතුර ලියන්න...">
+            </div>
+            <div class="question-card">
+                <h3>19. රක්ෂන ගාස්තු ගිණුම්අයත් වන්නේ කුමන ගිණුම් වර්ගයටද?</h3>
+                <input type="text" id="ans19" placeholder="පිළිතුර ලියන්න...">
+            </div>
+            <div class="question-card">
+                <h3>20.  කලින් ගෙවු රක්ෂන ගාස්තු ගිණුම අයත් වන්නේ කුමන ගිණුම් වර්ගයටද?</h3>
+                <input type="text" id="ans20" placeholder="පිළිතුර ලියන්න...">
+            </div>
+            <div class="question-card">
+                <h3>21.කලින් ලැබු කොමිස් වර්ගය කුමක්ද?</h3>
+                <input type="text" id="ans21" placeholder="පිළිතුර ලියන්න...">
+            </div>
+            <div class="question-card">
+                <h3>22.ගැණිලි ගිණුම්අයත් වන්නේ කුමන වර්ගයටද?</h3>
+                <input type="text" id="ans22" placeholder="පිළිතුර ලියන්න...">
+            </div>
+            <div class="question-card">
+                <h3>23.  තොග ගිණුම් ගිණුම වර්ගය කුමක්ද?</h3>
+                <input type="text" id="ans23" placeholder="පිළිතුර ලියන්න...">
+            </div>
+            <div class="question-card">
+                <h3>24.ගැණුම් ගිණුම් ගිණුම අයත් වන්නේ කුමන වර්ගයටද?</h3>
+                <input type="text" id="ans24" placeholder="පිළිතුර ලියන්න...">
+            </div>
+            <div class="question-card">
+                <h3>25.විකුණුම් ගිණුම් වර්ගය කුමක්ද?</h3>
+                <input type="text" id="ans25" placeholder="පිළිතුර ලියන්න...">
+            </div>
+            <div class="question-card">
+                <h3>26. මුදල් ගිණුම් අයත් වන්නේ කුමන ගිණුම් වර්ගයටද?</h3>
+                <input type="text" id="ans26" placeholder="පිළිතුර ලියන්න...">
+            </div>
+            <div class="question-card">
+                <h3>27. අපසු යැවුම් ගිණුම්අයත් වන්නේ කුමන ගිණුම් වර්ගයටද?</h3>
+                <input type="text" id="ans27" placeholder="පිළිතුර ලියන්න...">
+            </div>
+            <div class="question-card">
+                <h3>28.  දුන් වට්ටම් අයත් වන්නේ කුමන වර්ගයටද?</h3>
+                <input type="text" id="ans28" placeholder="පිළිතුර ලියන්න...">
+            </div>
+            <div class="question-card">
+                <h3>29.ලැබු වට්ටම් . අයත් වන්නේ කුමන ගිණුම් වර්ගයටද?</h3>
+                <input type="text" id="ans29" placeholder="පිළිතුර ලියන්න...">
+            </div>
+            <div class="question-card">
+                <h3>30. ලැබු පොලි ගිණුම් අයත් වන්නේ කුමන ගිණුම් වර්ගයටද?</h3>
+                <input type="text" id="ans30" placeholder="පිළිතුර ලියන්න...">
+            </div>
+
+            <button type="button" class="submit-btn" onclick="submitQuiz()">උත්තර පරීක්ෂා කර ලකුණු ලබාගන්න 🎯</button>
+        </form>
+
+        <div id="result-box"></div>
+
+        <a href="double-entry.html" class="back-link">⬅️ නැවත පිටුපසට යන්න</a>
+    </div>
+
+    <script>
+        // විනාඩි 15 ක (තත්පර 900) ටයිමරය
+        let timeLeft = 1800;
+        let timerId = setInterval(countdown, 1000);
+
+        function countdown() {
+            if (timeLeft <= 0) {
+                clearInterval(timerId);
+                document.getElementById("timer").innerHTML = "⏰ කාලය අවසන්!";
+                submitQuiz(); 
+            } else {
+                let minutes = Math.floor(timeLeft / 60);
+                let seconds = timeLeft % 60;
+                minutes = minutes < 10 ? '0' + minutes : minutes;
+                seconds = seconds < 10 ? '0' + seconds : seconds;
+                document.getElementById("timer").innerHTML = `⏰ ඉතිරි කාලය: ${minutes}:${seconds}`;
+                timeLeft--;
+            }
+        }
+
+        function submitQuiz() {
+            clearInterval(timerId); // ටයිමරය නතර කිරීම
+            
+            let total = 30;
+            let score = 0;
+
+            // පිළිතුරු පරීක්ෂා කිරීමේ ලූපය සහ තර්කනය
+            // 1 වන ප්‍රශ්නය
+            let a1 = document.getElementById("ans1").value.trim().toLowerCase();
+            if (a1.includes("පණිවුඩ") || a1.includes("තොරතුරු") || a1.includes("සටහන්") || a1.includes("කලාවයි")) { score++; markCorrect(1); } else { markWrong(1); }
+
+            // 2 වන ප්‍රශ්නය
+            let a2 = document.getElementById("ans2").value.trim().toLowerCase();
+            if (a2.includes("අයෝජකයින්") || a2.includes("කළමනාකරු") || a2.includes("රජය") || a2.includes("සේවකයින්")) { score++; markCorrect(2); } else { markWrong(2); }
+
+            // 3 වන ප්‍රශ්නය
+            let a3 = document.getElementById("ans3").value.trim().toLowerCase();
+            if (a3.includes("තාක්ෂණික") || a3.includes("වෘත්තීය") || a3.includes("ආර්ථික") || a3.includes("දේශපාලනික")) { score++; markCorrect(3); } else { markWrong(3); }
+
+            // 4 වන ප්‍රශ්නය
+            let a4 = document.getElementById("ans4").value.trim().toLowerCase();
+            if (a4.includes("මූල්‍ය") && a4.includes("කළමනාකරණ")) { score++; markCorrect(4); } else { markWrong(4); }
+
+            // 5 වන ප්‍රශ්නය
+            let a5 = document.getElementById("ans5").value.trim();
+            if (a5.includes("330000")) { score++; markCorrect(5); } else { markWrong(5); }
+
+            // 6 වන ප්‍රශ්නය
+            let a6 = document.getElementById("ans6").value.trim();
+            if (a6.includes("250000")) { score++; markCorrect(6); } else { markWrong(6); }
+
+            // 7 වන ප්‍රශ්නය
+            let a7 = document.getElementById("ans7").value.trim();
+            if (a7.includes("40000")) { score++; markCorrect(7); } else { markWrong(7); }
+
+            // 8 වන ප්‍රශ්නය
+            let a8 = document.getElementById("ans8").value.trim();
+            if (a8.includes("100000")) { score++; markCorrect(8); } else { markWrong(8); }
+
+            // 9 වන ප්‍රශ්නය
+            let a9 = document.getElementById("ans9").value.trim();
+            if (a9.includes("70000") || a9.includes("70")) { score++; markCorrect(9); } else { markWrong(9); }
+
+            // 10 සිට 30 දක්වා ලෙජර් ගිණුම් වර්ග පරීක්ෂාව
+            // 10. ලී බඩු (වත්කම්)
+            checkText(10, ["වත්කම්", "asset"]);
+            // 11. මෝටර් රථ (වත්කම්)
+            checkText(11, ["වත්කම්", "asset"]);
+            // 12. ප්‍රාග්ධනය ( හිමිකම ගිණුම් / ප්‍රාග්ධන ගිණුම්)
+            checkText(12, ["හිමිකම්", "ප්‍රාග්ධන", "capital", "equity"]);
+            // 13. ණයගැති ගිණුම්  ( වත්කම් ගිණුම්)
+            checkText(13, ["වත්කම්", "revenue", "income"]);
+            // 14. ණය හිමියන් (වගකීම්)
+            checkText(14, ["වගකීම්", "liability"]);
+            // 15. .ලැබු පොලි (ආදායම්)
+            checkText(15, ["ආදායම්", "liability"]);
+            // 16. ලැබිය යුතු පොලී (වත්කම්)
+            checkText(16, ["වත්කම්", "asset"]);
+            // 17. විදුලි බිල්පත් (වියදම්)
+            checkText(17, ["වියදම්", "expense"]);
+            // 18. උපචිත ( ගෙවිය යුතු ) විදුලි (වගකීම්)
+            checkText(18, ["වගකීම්", "expense"]);
+            // 19. රක්ෂන ගාස්තු (වියදම්)
+            checkText(19, ["වියදම්", "liability"]);
+            // 20. කලින් ගෙවු රක්ෂන (වත්කම්)
+            checkText(20, ["වත්කම්", "capital", "equity"]);
+            // 21. කලින් ලැබු කොමිස් ( වගකීම්)
+            checkText(21, [ "වගකීම්"]);
+            // 22. ගැණිලි (හිමිකම්)
+            checkText(22, ["හිමිකම්"]);
+            // 23.  තොග(වත්කම්)
+            checkText(23, ["වත්කම්", "asset"]);
+            // 24. .ගැණුම් ගිණුම් (වියදම්)
+            checkText(24, ["වියදම්", ]);
+            // 25. විකුණුම් (ආදායම්)
+            checkText(25, ["ආදායම්"]);
+            // 26.  මුදල් ගිණුම් (වත්කම්)
+            checkText(26, ["වත්කම්",]);
+            // 27. අපසු යැවුම්(වියදම්)
+            checkText(27, ["වියදම්", "expense"]);
+            // 28.  දුන් වට්ටම්  (වියදම්)
+            checkText(28, ["වියදම්"]);
+            // 29. .ලැබු වට්ටම් (ආදායම්)
+            checkText(29, ["ආදායම්"]);
+            // 30. ලැබු පොලි(ආදායම්)
+            checkText(30, ["ආදායම්"]);
+
+            // Helper functions for checking
+            function checkText(id, keywords) {
+                let val = document.getElementById("ans" + id).value.trim().toLowerCase();
+                let matched = keywords.some(kw => val.includes(kw));
+                if (matched) {
+                    score++;
+                    markCorrect(id);
+                } else {
+                    markWrong(id);
+                }
+            }
+
+            function markCorrect(id) {
+                document.getElementById("ans" + id).style.borderColor = "#16a34a";
+                document.getElementById("ans" + id).style.backgroundColor = "#f0fdf4";
+            }
+
+            function markWrong(id) {
+                document.getElementById("ans" + id).style.borderColor = "#dc2626";
+                document.getElementById("ans" + id).style.backgroundColor = "#fef2f2";
+            }
+
+            // ප්‍රතිඵලය සහ සජීවීකරණය පෙන්වීම
+            let resBox = document.getElementById("result-box");
+            resBox.style.display = "block";
+            let percentage = Math.round((score / total) * 100);
+
+            if (score >= 20) {
+                resBox.className = "celebrate";
+                resBox.innerHTML = `🎉 සුභ පැතුම්! ඔබ ඉතා දක්ෂයි! ඔබේ ලකුණු: ${score} / ${total} (${percentage}%). සියලු කටයුතු ජයවේවා! 🌟`;
+            } else {
+                resBox.style.backgroundColor = "#fee2e2";
+                resBox.style.color = "#991b1b";
+                resBox.className = "";
+                resBox.innerHTML = `⚠️ ඔබේ ලකුණු: ${score} / ${total} (${percentage}%). කොළ පැහැයෙන් ඇති තැන් නිවැරදියි, රතු තැන් පරීක්ෂා කර නැවත උත්සාහ කරන්න!`;
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+   
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-with, initial-scale=1.0">
+    <title>Basic Accounting Theories</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #1a1a2e;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            color: #e94560;
+            font-size: 24px;
+        }
+
+        .equation-box {
+            background: #0f3460;
+            padding: 15px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 18px;
+            border: 2px solid #e94560;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #162447;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            text-align: left;
+        }
+
+        
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+        margin-top: 15px;
+    }
+
+    table {
+        width: 100%;
+        min-width: 500px;
+        border-collapse: collapse;
+    }
+
+   
+
+
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #1f4068;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: #0f3460;
+            color: #4ecca3;
+        }
+
+        input {
+            width: 90px;
+            padding: 6px;
+            text-align: center;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .error {
+            background-color: #ff6b81 !important;
+            color: white;
+        }
+
+        .success {
+            background-color: #4ecca3 !important;
+            color: #1a1a2e;
+            font-weight: bold;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            background-color: #e94560;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #ff6b81;
+        }
+
+        #next-btn {
+            display: none;
+            margin-top: 20px;
+            background-color: #4ecca3;
+            color: #1a1a2e;
+            font-weight: bold;
+        }
+
+        #msg {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <h1>ගිණුම්කරණ සමීකරණ අභ්‍යාසය</h1>
+
+    <div class="equation-box">
+        වත්කම් (Assets) = හිමිකම් (Capital) + වගකීම් (Liabilities)
+    </div>
+
+    <div class="container">
+        <p><strong>අභ්‍යාසය:</strong> පහත දැක්ෙන වගුවේ හිස් තැන්වලට නිවැරදි අගයන් ඇතුළත් කර සමීකරණය තුලනය කරන්න. (සියල්ල නිවැරදි විය යුතුය)</p>
+        
+        <table>
+            <tr>
+                <th>අංකය</th>
+                <th>වත්කම් (Assets)</th>
+                <th>හිමිකම් (Capital)</th>
+                <th>වගකීම් (Liabilities)</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>100,000 + <input type="text" id="ans1" placeholder="answer"></td>
+                <td>400,000</td>
+                <td>130,000 </td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>200,000 + 150,000</td>
+                <td><input type="text" id="ans2" placeholder="answer"></td>
+                <td>80,000</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>200,000 + <input type="text" id="ans3" placeholder="answer"></td>
+                <td>320,000</td>
+                <td>70,000</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>  150,000</td>
+                <td><input type="text" id="ans4" placeholder="answer">
+</div></td>
+                <td>10,000</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>200,000 + 850,000</td>
+                <td>500,000 + <input type="text" id="ans5" placeholder="answer"></td>
+                <td>300,000</td>
+            </tr>
+        </table>
+
+        <div class="btn-container">
+            <button onclick="checkAnswers()">verify the answer</button>
+            <div id="msg"></div>
+            <br>
+            <button id="next-btn" onclick="goToAccountingPage()">Go to accounting theories ➡️</button>
+        </div>
+    </div>
+
+    <script>
+        function checkAnswers() {
+            // නිවැරදි පිළිතුරු (ඔබේ පින්තූරයේ ගණන්වලට අදාළව)
+            // 1: 100000 + X = 400000 + 130000 => X = 430000
+            // 2: 200000 + 150000 = X + 80000 => X = 270000 (පින්තූරයේ ඇති අංක අනුව)
+            // 3: 200000 + X = 320000 + 70000 => X = 190000
+            // 4: ආධාර + 150000 = X + 10000 => X = 140000 (උදාහරණයක් ලෙස)
+            // 5: 200000 + 850000 = 500000 + X + 300000 => X = 250000
+            
+            // මෙහි පින්තූරයේ සටහන් කර ඇති නිවැරදි පිළිතුරු යොදා ඇත:
+            let correct1 = "430000";
+            let correct2 = "270000"; // හෝ පින්තූරයේ ඇති පරිදි සකස් කර ඇත
+            let correct3 = "190000";
+            let correct4 = "140000";
+            let correct5 = "250000";
+
+            let val1 = document.getElementById("ans1").value.trim();
+            let val2 = document.getElementById("ans2").value.trim();
+            let val3 = document.getElementById("ans3").value.trim();
+            let val4 = document.getElementById("ans4").value.trim();
+            let val5 = document.getElementById("ans5").value.trim();
+
+            let score = 0;
+
+            // 1 පරීක්ෂා කිරීම
+            if (val1 === correct1) {
+                document.getElementById("ans1").className = "success";
+                score++;
+            } else {
+                document.getElementById("ans1").className = "error";
+            }
+
+            // 2 පරීක්ෂා කිරීම
+            if (val2 === correct2) {
+                document.getElementById("ans2").className = "success";
+                score++;
+            } else {
+                document.getElementById("ans2").className = "error";
+            }
+
+            // 3 පරීක්ෂා කිරීම
+            if (val3 === correct3) {
+                document.getElementById("ans3").className = "success";
+                score++;
+            } else {
+                document.getElementById("ans3").className = "error";
+            }
+
+            // 4 පරීක්ෂා කිරීම
+            if (val4 === correct4) {
+                document.getElementById("ans4").className = "success";
+                score++;
+            } else {
+                document.getElementById("ans4").className = "error";
+            }
+
+            // 5 පරීක්ෂා කිරීම
+            if (val5 === correct5) {
+                document.getElementById("ans5").className = "success";
+                score++;
+            } else {
+                document.getElementById("ans5").className = "error";
+            }
+
+            let msg = document.getElementById("msg");
+            if (score === 5) {
+                msg.style.color = "#4ecca3";
+                msg.innerHTML = "well done! all your answer are correct!";
+                document.getElementById("next-btn").style.display = "inline-block";
+            } else {
+                msg.style.color = "#ff6b81";
+                msg.innerHTML = "ඔබට ලකුණු " + score + "/5 ක් ලැබී ඇත. වැරදි පිළිතුරු රතු පාටින් දක්වා ඇත. කරුණාකර නැවත උත්සාහ කරන්න!";
+            }
+        }
+
+        function goToAccountingPage() {
+            window.location.href = "accounting.html";
+        }
+    </script>
+    <h3>(සැ .යු =ගිණුම්කරණයකට අදාල තියරි බැලිම සදහා අභායාසය සම්පුර්ණ කර පිවිසෙන්න ..)</h3>
+</body>
+</html>
